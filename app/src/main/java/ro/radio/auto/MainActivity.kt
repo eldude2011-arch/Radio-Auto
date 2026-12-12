@@ -63,6 +63,11 @@ class MainActivity : Activity() {
             buildStationButtons()        // lista poate fi între timp actualizată de pe GitHub
             refresh()
         }, MoreExecutors.directExecutor())
+
+        // la fiecare deschidere verificăm lista de pe GitHub, chiar dacă serviciul rula deja
+        Thread {
+            if (Stations.refresh(this)) runOnUiThread { if (!isFinishing) buildStationButtons() }
+        }.start()
     }
 
     override fun onStop() {

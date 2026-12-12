@@ -42,7 +42,8 @@ object Stations {
     /** Descarcă lista nouă. Întoarce true dacă s-a schimbat ceva. Se apelează pe un fir separat. */
     fun refresh(context: Context): Boolean {
         return try {
-            val conn = URL(REMOTE_URL).openConnection() as HttpURLConnection
+            // parametrul t ocolește copia veche din cache-ul GitHub
+            val conn = URL("$REMOTE_URL?t=${System.currentTimeMillis()}").openConnection() as HttpURLConnection
             conn.connectTimeout = 5000
             conn.readTimeout = 5000
             conn.useCaches = false
