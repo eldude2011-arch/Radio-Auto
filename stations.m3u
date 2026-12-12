@@ -15,3 +15,5 @@ http://live2.nationalfm.ro:8001/
 http://80.86.106.110:8002/
 #EXTINF:-1,Radio Impuls
 https://live.radio-impuls.ro/stream
+#EXTINF:-1,Magic FM
+https://live.magicfm.ro/magicfm.aacp
