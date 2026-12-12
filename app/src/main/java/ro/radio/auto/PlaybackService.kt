@@ -44,7 +44,7 @@ class PlaybackService : MediaLibraryService() {
     override fun onCreate() {
         super.onCreate()
         val http = DefaultHttpDataSource.Factory()
-            .setUserAgent("RadioAuto/1.0")
+            .setUserAgent("RadioAuto/1.1")
             .setAllowCrossProtocolRedirects(true)     // unele posturi trec de la http la https
             .setConnectTimeoutMs(10_000)
             .setReadTimeoutMs(15_000)

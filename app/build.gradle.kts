@@ -11,8 +11,8 @@ android {
         applicationId = "ro.radio.auto"
         minSdk = 26          // Android 8+
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     // Aceeași cheie la fiecare compilare, ca versiunile noi să se instaleze peste cele vechi.
     signingConfigs {
@@ -47,4 +47,6 @@ dependencies {
     val media3 = "1.4.1"
     implementation("androidx.media3:media3-exoplayer:$media3")
     implementation("androidx.media3:media3-session:$media3")
+    // HLS (.m3u8): unele posturi, ca Smart FM, transmit în bucăți scurte, nu ca stream continuu
+    implementation("androidx.media3:media3-exoplayer-hls:$media3")
 }
