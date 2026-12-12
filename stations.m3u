@@ -4,7 +4,7 @@ http://80.86.106.32:8000/radio7.mp3
 #EXTINF:-1,Rock FM
 https://live.rockfm.ro/rockfm.aacp
 #EXTINF:-1,Smart FM
-http://live.smartradio.ro:9128/live
+https://live.smartradio.ro:8443/live
 #EXTINF:-1,Radio Romania Actualitati
 https://stream4.srr.ro:8443/romania-actualitati
 #EXTINF:-1,Digi FM
