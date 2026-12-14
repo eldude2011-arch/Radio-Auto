@@ -2,6 +2,7 @@ package ro.radio.auto
 
 import android.app.PendingIntent
 import android.content.Intent
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
@@ -15,6 +16,7 @@ import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.LibraryResult
+import androidx.media3.session.MediaConstants
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
 import com.google.common.collect.ImmutableList
@@ -85,6 +87,11 @@ class PlaybackService : MediaLibraryService() {
         session = MediaLibrarySession.Builder(this, player, LibraryCallback())
             .setSessionActivity(open)
             .build()
+        // butoanele „anterior / următor” să aibă mereu locul lor în bara de redare din Android Auto
+        session.setSessionExtras(Bundle().apply {
+            putBoolean(MediaConstants.EXTRAS_KEY_SLOT_RESERVATION_SEEK_TO_PREV, true)
+            putBoolean(MediaConstants.EXTRAS_KEY_SLOT_RESERVATION_SEEK_TO_NEXT, true)
+        })
 
         loadLastStation()
 
@@ -128,7 +135,13 @@ class PlaybackService : MediaLibraryService() {
             browser: MediaSession.ControllerInfo,
             params: LibraryParams?
         ): ListenableFuture<LibraryResult<MediaItem>> =
-            Futures.immediateFuture(LibraryResult.ofItem(Stations.rootItem(), params))
+            // grila de posturi: Android Auto citește stilul din parametrii rădăcinii
+            Futures.immediateFuture(
+                LibraryResult.ofItem(
+                    Stations.rootItem(),
+                    LibraryParams.Builder().setExtras(Stations.gridExtras()).build()
+                )
+            )
 
         override fun onGetChildren(
             session: MediaLibrarySession,

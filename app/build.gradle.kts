@@ -11,8 +11,8 @@ android {
         applicationId = "ro.radio.auto"
         minSdk = 26          // Android 8+
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
     // Aceeași cheie la fiecare compilare, ca versiunile noi să se instaleze peste cele vechi.
     signingConfigs {
