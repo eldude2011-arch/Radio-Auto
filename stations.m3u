@@ -17,3 +17,5 @@ http://80.86.106.110:8002/
 https://live.radio-impuls.ro/stream
 #EXTINF:-1,Magic FM
 https://live.magicfm.ro/magicfm.aacp
+#EXTINF:-1,Nostalgia Radio
+https://live.radionostalgia.ro:8443/nostalgia.aac
